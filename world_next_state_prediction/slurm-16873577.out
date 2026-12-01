@@ -1,0 +1,31 @@
+[2026-11-21 23:04:20,576] [WARNING] [real_accelerator.py:162:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
+[2026-11-21 23:04:20,605] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cpu (auto detect)
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/a1866823/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[2026-11-21 23:04:40,935] [WARNING] [runner.py:212:fetch_hostfile] Unable to find hostfile, will proceed with training with local resources only.
+Detected VISIBLE_DEVICES=0: setting --include=localhost:0
+[2026-11-21 23:04:40,950] [INFO] [runner.py:585:main] cmd = /home/a1866823/.conda/envs/rlmoe/bin/python -u -m deepspeed.launcher.launch --world_info=eyJsb2NhbGhvc3QiOiBbMF19 --master_addr=127.0.0.1 --master_port=29500 --enable_each_rank_log=None train.py --deepspeed --config configs/mimic_ihm.json --epochs 20 --batch-size 4 --workers 4 --prefetch-factor 2 --backbone-layers 3 --backbone-dim 256 --backbone-heads 4 --backbone-dropout 0.1 --output runs/mimic_ihm_smoke_16873577 --evaluate
+[2026-11-21 23:04:43,133] [WARNING] [real_accelerator.py:162:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
+[2026-11-21 23:04:43,146] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cpu (auto detect)
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/a1866823/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[2026-11-21 23:04:46,954] [INFO] [launch.py:146:main] WORLD INFO DICT: {'localhost': [0]}
+[2026-11-21 23:04:46,954] [INFO] [launch.py:152:main] nnodes=1, num_local_procs=1, node_rank=0
+[2026-11-21 23:04:46,954] [INFO] [launch.py:163:main] global_rank_mapping=defaultdict(<class 'list'>, {'localhost': [0]})
+[2026-11-21 23:04:46,954] [INFO] [launch.py:164:main] dist_world_size=1
+[2026-11-21 23:04:46,954] [INFO] [launch.py:168:main] Setting CUDA_VISIBLE_DEVICES=0
+[2026-11-21 23:04:46,964] [INFO] [launch.py:256:main] process 1123022 spawned with command: ['/home/a1866823/.conda/envs/rlmoe/bin/python', '-u', 'train.py', '--local_rank=0', '--deepspeed', '--config', 'configs/mimic_ihm.json', '--epochs', '20', '--batch-size', '4', '--workers', '4', '--prefetch-factor', '2', '--backbone-layers', '3', '--backbone-dim', '256', '--backbone-heads', '4', '--backbone-dropout', '0.1', '--output', 'runs/mimic_ihm_smoke_16873577', '--evaluate']
+{"event": "visible_gpus", "count": 0, "devices": [], "cuda_visible_devices": "0"}
+[2026-11-21 23:04:48,764] [WARNING] [real_accelerator.py:162:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
+[2026-11-21 23:04:48,774] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cpu (auto detect)
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/a1866823/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+Traceback (most recent call last):
+  File "train.py", line 334, in <module>
+    main()
+  File "train.py", line 177, in main
+    torch.cuda.set_device(local_rank)
+  File "/home/a1866823/.conda/envs/rlmoe/lib/python3.8/site-packages/torch/cuda/__init__.py", line 408, in set_device
+    torch._C._cuda_setDevice(device)
+  File "/home/a1866823/.conda/envs/rlmoe/lib/python3.8/site-packages/torch/cuda/__init__.py", line 302, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: No CUDA GPUs are available
+[2026-11-21 23:04:59,978] [INFO] [launch.py:319:sigkill_handler] Killing subprocess 1123022
+[2026-11-21 23:04:59,978] [ERROR] [launch.py:325:sigkill_handler] ['/home/a1866823/.conda/envs/rlmoe/bin/python', '-u', 'train.py', '--local_rank=0', '--deepspeed', '--config', 'configs/mimic_ihm.json', '--epochs', '20', '--batch-size', '4', '--workers', '4', '--prefetch-factor', '2', '--backbone-layers', '3', '--backbone-dim', '256', '--backbone-heads', '4', '--backbone-dropout', '0.1', '--output', 'runs/mimic_ihm_smoke_16873577', '--evaluate'] exits with return code = 1

@@ -1,0 +1,14 @@
+{
+  "encoder": {
+    "dim": 128, "heads": 4, "dropout": 0.1,
+    "image_patch": 16, "image_step": 8, "ecg_patch": 64, "ecg_step": 32,
+    "text_dim": 768, "ts_features": 17, "ecg_channels": 12
+  },
+  "fusemoe": {"layers": 3, "experts": 3, "top_k": 2, "expert_hidden": 512},
+  "flexmoe": {"layers": 1, "experts": 16, "top_k": 4},
+  "training": {
+    "seed": 2026, "epochs": 20, "batch_size": 32, "gradient_accumulation_steps": 2, "lr": 0.0003,
+    "weight_decay": 0.01, "gate_loss_weight": 0.01, "warm_up_epochs": 5,
+    "grad_clip": 1.0, "workers": 4, "prefetch_factor": 2, "pin_memory": 1, "cpu_threads": 8
+  }
+}

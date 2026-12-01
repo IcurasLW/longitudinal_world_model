@@ -1,0 +1,19 @@
+{
+  "data": {
+    "root": "/home/a1866823/Project/Dataset/MIMIC-IV/longitudinal_mimic4_ihm_preprocessed",
+    "image_size": 64
+  },
+  "model": {
+    "history_encoding": "parallel",
+    "dim": 128, "heads": 4, "compact_tokens": 32, "patient_tokens": 4,
+    "backbone_layers": 1, "dropout": 0.0,
+    "image_encoder": "vit_patch", "image_patch": 16, "image_step": 8,
+    "ecg_patch": 64, "ecg_step": 32,
+    "dynamics_max_steps": 4
+  },
+  "loss": { "objective": "joint", "prediction": 1.0, "task": 1.0 },
+  "training": {
+    "seed": 42, "epochs": 1, "batch_size": 1, "lr": 0.0003,
+    "workers": 0, "cpu_threads": 1
+  }
+}

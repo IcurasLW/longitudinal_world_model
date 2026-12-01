@@ -1,0 +1,14 @@
+{
+  "data": {"cache": "runs/baselines/static48_cache"},
+  "model": {
+    "hidden_dim": 128, "num_patches": 16, "heads": 4, "dropout": 0.1,
+    "fuse_layers": 3, "fuse_experts": 3, "fuse_top_k": 2, "fuse_expert_hidden": 512,
+    "flex_layers": 1, "flex_experts": 16, "flex_top_k": 4
+  },
+  "training": {
+    "seed": 42, "epochs": 50, "batch_size": 32, "lr": 0.0001,
+    "weight_decay": 0.0, "gate_loss_weight": 0.01,
+    "warm_up_epochs": 5, "patience": 10, "grad_clip": 1.0,
+    "workers": 4, "cpu_threads": 4
+  }
+}
